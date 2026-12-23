@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>하담이의 성우 음성 글자 합체 그림 카드 v6</title>
+<style>
+  :root {
+    --bg-top: #FFF9EC;
+    --bg-bottom: #FFE8CC;
+    --cho-color: #2F54EB;
+    --cho-bg: #F0F5FF;
+    --cho-border: #85A5FF;
+    --jung-color: #FA541C;
+    --jung-bg: #FFF2E8;
+    --jung-border: #FF9C6E;
+    --green: #52C41A;
+    --text-main: #2D2620;
+    --text-sub: #6E6259;
+    --card-shadow: 0 16px 36px rgba(180, 110, 50, 0.16), 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    color: var(--text-main);
+  }
+
+  .bg-decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.74);
+    border-radius: 999px;
+    filter: blur(1px);
+    animation: floatCloud 26s ease-in-out infinite alternate;
+  }
+  .cloud.c1 { width: 185px; height: 56px; top: 7%; left: 5%; animation-duration: 24s; }
+  .cloud.c2 { width: 225px; height: 66px; top: 12%; right: 6%; animation-duration: 30s; }
+  .cloud.c3 { width: 155px; height: 48px; bottom: 27%; left: 8%; animation-duration: 28s; }
+  @keyframes floatCloud {
+    0% { transform: translateX(-18px) translateY(0px); }
+    100% { transform: translateX(22px) translateY(-8px); }
+  }
+
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 60;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8px 16px 10px;
+  }
+
+  /* Top Header Bar */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border: 2px solid #FFE0B2;
+    border-radius: 20px;
+    padding: 7px 13px;
+    box-shadow: 0 5px 16px rgba(190, 130, 60, 0.1);
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #FF7A45, #FFA940);
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.98rem;
+    padding: 5px 13px;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(255, 122, 69, 0.26);
+    letter-spacing: -0.3px;
+  }
+  .deck-progress {
+    background: #F0F5FF;
+    border: 1.5px solid #ADC6FF;
+    color: #1D39C4;
+    font-weight: 900;
+    font-size: 0.83rem;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .voice-badge {
+    background: #F6FFED;
+    border: 1.5px solid #95DE64;
+    color: #237804;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .voice-badge.fallback {
+    background: #FFF7E6;
+    border-color: #FFD591;
+    color: #AD6800;
+  }
+  .star-counter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFBE6;
+    border: 2px solid #FFE58F;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: #D48806;
+  }
+  .combo-dots {
+    display: inline-flex;
+    gap: 4px;
+    margin-left: 3px;
+  }
+  .combo-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #EFE6D5;
+    border: 1.5px solid #D4B106;
+    transition: transform 0.25s, background 0.25s;
+  }
+  .combo-dot.filled {
+    background: #FFC53D;
+    transform: scale(1.2);
+    box-shadow: 0 0 8px rgba(255, 197, 61, 0.85);
+  }
+
+  .controls-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .pill-btn {
+    border: 2px solid #EADBC8;
+    background: #FFFFFF;
+    color: var(--text-main);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.81rem;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .pill-btn:hover {
+    transform: translateY(-1px);
+    border-color: #FFB870;
+    background: #FFF9F0;
+  }
+  .pill-btn.theme-active {
+    background: #52C41A;
+    border-color: #52C41A;
+    color: #FFFFFF;
+    box-shadow: 0 3px 9px rgba(82, 196, 26, 0.24);
+  }
+  .pill-btn.active {
+    background: #FF7A45;
+    border-color: #FF7A45;
+    color: #FFFFFF;
+    box-shadow: 0 3px 9px rgba(255, 122, 69, 0.24);
+  }
+
+  .divider-v {
+    width: 2px;
+    height: 20px;
+    background: #EFE3D3;
+    margin: 0 2px;
+  }
+
+  /* Center Stage */
+  .stage-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    gap: 8px;
+    padding: 2px 0;
+  }
+
+  .speech-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    flex-wrap: wrap;
+  }
+
+  .speech-bubble {
+    position: relative;
+    background: #FFFFFF;
+    border: 3px solid #FFB870;
+    border-radius: 999px;
+    padding: 7px 24px;
+    font-size: clamp(1.04rem, 2.2vh, 1.28rem);
+    font-weight: 900;
+    color: #3A2E25;
+    box-shadow: 0 6px 18px rgba(210, 120, 40, 0.13);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.22s;
+    max-width: 93vw;
+    text-align: center;
+  }
+  .speech-bubble.pop { transform: scale(1.05); }
+  .speech-bubble.correct-bubble {
+    border-color: #52C41A;
+    background: #F6FFED;
+    color: #135200;
+  }
+  .speech-bubble.praise-bubble {
+    border-color: #FAAD14;
+    background: linear-gradient(90deg, #FFFBE6, #FFF1B8);
+    color: #AD4E00;
+    transform: scale(1.07);
+  }
+  .speech-bubble.ime-bubble {
+    border-color: #2F54EB;
+    background: #F0F5FF;
+    color: #10239E;
+  }
+
+  /* Flashcard + Replay Button (NO Skip Button!) */
+  .card-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .flashcard {
+    width: min(440px, 84vw);
+    height: min(252px, 34vh);
+    min-height: 194px;
+    background: #FFFFFF;
+    border-radius: 30px;
+    border: 5px solid #FFFFFF;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px 12px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.24s;
+  }
+
+  .flashcard.cat-fruit {
+    background: radial-gradient(circle at 50% 38%, #FFFFFF 0%, #FFF2E8 68%, #FFD8BF 100%);
+    border-color: #FF9C6E;
+  }
+  .flashcard.cat-vehicle {
+    background: radial-gradient(circle at 50% 38%, #FFFFFF 0%, #E6F7FF 68%, #BAE7FF 100%);
+    border-color: #69C0FF;
+  }
+  .flashcard.cat-animal {
+    background: radial-gradient(circle at 50% 38%, #FFFFFF 0%, #F6FFED 68%, #D9F7BE 100%);
+    border-color: #95DE64;
+  }
+  .flashcard.cat-object {
+    background: radial-gradient(circle at 50% 38%, #FFFFFF 0%, #FFFBE6 68%, #FFF1B8 100%);
+    border-color: #FFD666;
+  }
+
+  .flashcard.appear-anim { animation: cardBoing 0.48s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .flashcard.correct-anim {
+    animation: cardCelebrate 0.6s ease;
+    border-color: #52C41A !important;
+    box-shadow: 0 0 0 6px rgba(82, 196, 26, 0.25), var(--card-shadow);
+  }
+
+  @keyframes cardBoing {
+    0% { transform: scale(0.58) translateY(22px); opacity: 0.2; }
+    65% { transform: scale(1.04) translateY(-4px); opacity: 1; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  @keyframes cardCelebrate {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.08) rotate(-2deg); }
+    60% { transform: scale(1.06) rotate(2deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+  @keyframes slotWobble {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  .card-top-meta {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .cat-tag {
+    font-size: 0.81rem;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #5C4D42;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  }
+
+  .formula-hint-chip {
+    font-size: 0.92rem;
+    font-weight: 900;
+    padding: 3px 13px;
+    border-radius: 999px;
+    background: #FFFBE6;
+    border: 2px solid #FA8C16;
+    color: #D4380D;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .formula-hint-chip .f-cho { color: var(--cho-color); }
+  .formula-hint-chip .f-jung { color: var(--jung-color); }
+
+  .card-art-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .art-emoji {
+    font-size: clamp(4.2rem, 12.2vh, 6.4rem);
+    line-height: 1;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.14));
+    animation: gentleFloat 2.8s ease-in-out infinite;
+  }
+  .art-svg-wrap {
+    width: clamp(92px, 13.5vh, 132px);
+    height: clamp(92px, 13.5vh, 132px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.14));
+    animation: gentleFloat 2.8s ease-in-out infinite;
+  }
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-5px) scale(1.03); }
+  }
+
+  /* Word Label: Always clearly shows the full word (e.g. [사]과) from the start! */
+  .word-label-box {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 18px;
+    padding: 4px 20px;
+    border: 2px solid rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  }
+  .word-main {
+    font-size: clamp(1.52rem, 3.25vh, 2.08rem);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #2D2620;
+  }
+  .word-first-box {
+    display: inline-block;
+    min-width: 40px;
+    text-align: center;
+    padding: 0 8px;
+    border-radius: 11px;
+    background: #FFF1B8;
+    border: 2.5px solid #FA8C16;
+    color: #D4380D;
+    margin-right: 3px;
+    transition: all 0.2s;
+  }
+  .word-first-box.revealed {
+    background: #D9F7BE;
+    border: 2.5px solid #52C41A;
+    color: #237804;
+    transform: scale(1.08);
+  }
+
+  .side-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .circle-action-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2.5px solid #FFD591;
+    background: #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #5C4D42;
+    box-shadow: 0 5px 12px rgba(180, 110, 40, 0.12);
+    transition: transform 0.15s, background 0.15s;
+  }
+  .circle-action-btn span.ico {
+    font-size: 1.28rem;
+    line-height: 1.05;
+  }
+  .circle-action-btn:hover {
+    transform: scale(1.08);
+    background: #FFF7E6;
+    border-color: #FFA940;
+  }
+
+  /* =========================================================================
+     CONSONANT + VOWEL = INSTANT SYLLABLE MERGE BAR (Zero Backspace / Enter)
+     ========================================================================= */
+  .merge-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 3px solid #FFD591;
+    border-radius: 24px;
+    padding: 7px 22px;
+    box-shadow: 0 8px 20px rgba(180, 110, 40, 0.12);
+  }
+
+  #imeInput {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2px;
+    height: 2px;
+    opacity: 0;
+    border: none;
+    padding: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .slot-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .slot-caption {
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+  .slot-caption.cho-cap { color: var(--cho-color); }
+  .slot-caption.jung-cap { color: var(--jung-color); }
+  .slot-caption.res-cap { color: #389E0D; }
+
+  .merge-slot {
+    width: 64px;
+    height: 50px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.85rem;
+    font-weight: 900;
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s, border-color 0.18s;
+  }
+
+  .merge-slot.cho-slot {
+    background: var(--cho-bg);
+    border: 3px solid var(--cho-border);
+    color: #1D39C4;
+  }
+  .merge-slot.jung-slot {
+    background: var(--jung-bg);
+    border: 3px solid var(--jung-border);
+    color: #D4380D;
+  }
+  .merge-slot.result-slot {
+    width: 72px;
+    height: 54px;
+    background: #FFFCF5;
+    border: 3px dashed #FFC53D;
+    color: #5C4D42;
+    font-size: 2rem;
+  }
+
+  .merge-slot.pop-in { transform: scale(1.13); }
+  .merge-slot.matched-part {
+    background: #F6FFED !important;
+    border: 3px solid #52C41A !important;
+    color: #237804 !important;
+  }
+  .merge-slot.mismatch-part {
+    background: #FFF1F0 !important;
+    border: 3px solid #FF7875 !important;
+    color: #CF1322 !important;
+    animation: slotWobble 0.36s ease;
+  }
+  .merge-slot.result-solved {
+    background: linear-gradient(135deg, #D9F7BE, #B7EB8F) !important;
+    border: 3px solid #52C41A !important;
+    color: #135200 !important;
+    transform: scale(1.12);
+    box-shadow: 0 4px 14px rgba(82, 196, 26, 0.32);
+  }
+
+  .merge-op {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #B8A593;
+    margin-top: 12px;
+  }
+
+  /* Praise Banner */
+  .praise-banner {
+    position: fixed;
+    top: 14%;
+    left: 50%;
+    transform: translate(-50%, -20px) scale(0.7);
+    background: linear-gradient(135deg, #FFD666 0%, #FF7A45 100%);
+    color: #FFFFFF;
+    border: 5px solid #FFFFFF;
+    border-radius: 999px;
+    padding: 13px 34px;
+    font-size: clamp(1.38rem, 3.2vw, 2.15rem);
+    font-weight: 900;
+    box-shadow: 0 18px 42px rgba(255, 100, 30, 0.42);
+    z-index: 55;
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: all 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .praise-banner.show {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  /* =========================================================================
+     SHIFT-FREE CLEAN MINI KEYBOARD (14 Consonants + 6 Basic Vowels)
+     ========================================================================= */
+  .keyboard-panel {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border: 2.5px solid #FFE0B2;
+    border-radius: 22px;
+    padding: 8px 10px 9px;
+    box-shadow: 0 8px 22px rgba(180, 115, 50, 0.11);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .kb-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .kb-key {
+    position: relative;
+    width: clamp(46px, 6.7vw, 68px);
+    height: clamp(40px, 6vh, 52px);
+    background: #FFFFFF;
+    border: 2px solid #E4D3BE;
+    border-bottom-width: 4px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.08s, background 0.15s, border-color 0.15s;
+    font-family: inherit;
+    padding: 0 4px;
+  }
+  .kb-key.cho-key {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F0F5FF 100%);
+    border-color: #ADC6FF;
+  }
+  .kb-key.jung-basic-key {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF2E8 100%);
+    border-color: #FFBB96;
+  }
+  .kb-key.jung-extra-key {
+    opacity: 0.28;
+    background: #F5F2EE;
+    border-color: #E0D7CC;
+  }
+  .kb-key.wide-key {
+    width: clamp(82px, 11vw, 114px);
+    background: linear-gradient(180deg, #FAF5EE 0%, #EFE4D4 100%);
+  }
+
+  .kb-key:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.02);
+  }
+  .kb-key:active, .kb-key.pressed {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+    background: #FFE7BA !important;
+    border-color: #FA8C16 !important;
+  }
+  .kb-key.hint-target {
+    background: linear-gradient(180deg, #FFFBE6 0%, #FFE58F 100%) !important;
+    border-color: #FA8C16 !important;
+    box-shadow: 0 0 0 4px rgba(250, 173, 20, 0.36), 0 5px 12px rgba(250, 140, 22, 0.28);
+    animation: keyPulse 0.95s ease-in-out infinite;
+    opacity: 1 !important;
+  }
+  .kb-key.ime-alert {
+    background: linear-gradient(180deg, #F0F5FF 0%, #ADC6FF 100%) !important;
+    border-color: #2F54EB !important;
+    box-shadow: 0 0 0 4px rgba(47, 84, 235, 0.32);
+    animation: keyPulse 0.85s ease-in-out infinite;
+  }
+  .kb-key.correct-flash {
+    background: #B7EB8F !important;
+    border-color: #52C41A !important;
+  }
+
+  @keyframes keyPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.09); }
+  }
+
+  .kb-main-char {
+    font-size: clamp(1.12rem, 2.3vh, 1.42rem);
+    font-weight: 900;
+    color: #2D2620;
+    line-height: 1.05;
+  }
+  .kb-key.cho-key .kb-main-char { color: #1D39C4; }
+  .kb-key.jung-basic-key .kb-main-char { color: #D4380D; }
+  .kb-key.wide-key .kb-main-char {
+    font-size: clamp(0.82rem, 1.75vh, 0.98rem);
+    color: #4A3D33;
+  }
+
+  .kb-sub-char {
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: #9C8C7E;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .kb-caption {
+    font-size: 0.77rem;
+    font-weight: 800;
+    color: #7D6E61;
+    margin-top: 1px;
+    text-align: center;
+  }
+  .kb-caption b.c-blue { color: var(--cho-color); }
+  .kb-caption b.c-orange { color: var(--jung-color); }
+
+  /* Start Welcome Modal */
+  .start-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: radial-gradient(circle at 50% 45%, rgba(255, 250, 235, 0.97) 0%, rgba(255, 226, 184, 0.98) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .start-card {
+    background: #FFFFFF;
+    border: 5px solid #FFB870;
+    border-radius: 36px;
+    padding: 30px 36px;
+    max-width: 570px;
+    box-shadow: 0 24px 50px rgba(190, 110, 40, 0.22);
+  }
+  .start-icons {
+    font-size: 3.4rem;
+    margin-bottom: 8px;
+  }
+  .start-title {
+    font-size: 1.95rem;
+    font-weight: 900;
+    color: #D4380D;
+    margin: 0 0 10px;
+    letter-spacing: -0.5px;
+  }
+  .start-desc {
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: #5C4D42;
+    line-height: 1.64;
+    margin: 0 0 22px;
+  }
+  .chip-blue {
+    display: inline-block;
+    background: #F0F5FF;
+    border: 1.5px solid #85A5FF;
+    color: #1D39C4;
+    border-radius: 8px;
+    padding: 1px 8px;
+    font-weight: 900;
+  }
+  .chip-orange {
+    display: inline-block;
+    background: #FFF2E8;
+    border: 1.5px solid #FF9C6E;
+    color: #D4380D;
+    border-radius: 8px;
+    padding: 1px 8px;
+    font-weight: 900;
+  }
+  .chip-green {
+    display: inline-block;
+    background: #F6FFED;
+    border: 1.5px solid #73D13D;
+    color: #237804;
+    border-radius: 8px;
+    padding: 1px 8px;
+    font-weight: 900;
+  }
+  .start-btn {
+    background: linear-gradient(135deg, #FF7A45 0%, #FA8C16 100%);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    padding: 15px 40px;
+    font-family: inherit;
+    font-size: 1.32rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(255, 122, 69, 0.4);
+    transition: transform 0.18s;
+  }
+  .start-btn:hover { transform: scale(1.05); }
+</style>
+</head>
+<body>
+
+<div class="bg-decor">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<div id="praiseBanner" class="praise-banner">🏆 우와, 하담이 최고!! 🏆</div>
+
+<div id="startOverlay" class="start-overlay">
+  <div class="start-card">
+    <div class="start-icons">🍎 🦁 🚒 🌈</div>
+    <h1 class="start-title">하담이의 글자 보고 합체 카드 v6</h1>
+    <p class="start-desc">
+      다정한 목소리로 <b>"아삭아삭 맛있는 사과야!"</b> 하고 알려주면<br>
+      화면의 <b>사과</b> 글자를 보면서 <span class="chip-blue">ㅅ</span> + <span class="chip-orange">ㅏ</span> 키를 찾아<br>
+      엔터 없이 바로 <span class="chip-green">사!</span> 글자를 완성해 보세요!<br>
+      <span style="font-size:0.88rem;color:#8C7A6B;">(친숙한 64개 단어가 겹치지 않고 골고루 나와요)</span>
+    </p>
+    <button id="startBtn" class="start-btn">신나게 시작하기! ▶</button>
+  </div>
+</div>
+
+<div class="app-shell">
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="brand-group">
+      <div class="brand-badge">🌟 하담이 글자 합체 v6</div>
+      <div class="deck-progress" id="deckProgress">카드 1 / 64</div>
+      <div class="voice-badge" id="voiceStatusBadge">🎙️ 음성 확인 중</div>
+      <div class="star-counter">
+        ⭐ <span id="starScore">0</span>
+        <span class="combo-dots">
+          <span class="combo-dot" id="dot1"></span>
+          <span class="combo-dot" id="dot2"></span>
+          <span class="combo-dot" id="dot3"></span>
+        </span>
+      </div>
+    </div>
+
+    <div class="controls-group" id="themeGroup">
+      <button type="button" class="pill-btn theme-active" data-theme="all">🌈 전체 (64장)</button>
+      <button type="button" class="pill-btn" data-theme="fruit">🍎 과일·음식</button>
+      <button type="button" class="pill-btn" data-theme="animal">🦁 동물·공룡</button>
+      <button type="button" class="pill-btn" data-theme="vehicle">🚒 탈것·중장비</button>
+      <button type="button" class="pill-btn" data-theme="object">🎈 사물·자연</button>
+      <div class="divider-v"></div>
+      <button type="button" class="pill-btn active" id="guideToggleBtn" title="미니 키보드에 눌러야 할 자음·모음 불빛을 켜거나 끌 수 있어요">🐣 키보드 불빛 켜짐</button>
+      <button type="button" class="pill-btn" id="soundToggleBtn" title="소리 켜기/끄기">🔊 소리 켜짐</button>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage-area">
+    <div class="speech-row">
+      <div id="speechBubble" class="speech-bubble">아삭아삭 맛있는 사과야!</div>
+    </div>
+
+    <div class="card-wrapper">
+      <div id="flashcard" class="flashcard cat-fruit">
+        <div class="card-top-meta">
+          <span id="catTag" class="cat-tag">🍎 과일·간식·음식</span>
+          <span id="formulaHintChip" class="formula-hint-chip">
+            <span class="f-cho">ㅅ</span> + <span class="f-jung">ㅏ</span> = 사
+          </span>
+        </div>
+
+        <div id="cardArtStage" class="card-art-stage">
+          <div class="art-emoji">🍎</div>
+        </div>
+
+        <div id="wordLabelBox" class="word-label-box">
+          <span id="wordMain" class="word-main"><span class="word-first-box">사</span>과</span>
+        </div>
+      </div>
+
+      <!-- Replay Voice Button Only (No Skip Button!) -->
+      <div class="side-actions">
+        <button type="button" id="replayVoiceBtn" class="circle-action-btn" title="단어 음성 다시 듣기">
+          <span class="ico">🔊</span>
+          <span>다시듣기</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Consonant + Basic Vowel = Instant Merge Box -->
+    <div class="merge-bar" id="mergeBar">
+      <input id="imeInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="한글 입력 감지">
+
+      <div class="slot-wrap">
+        <span class="slot-caption cho-cap">파란 자음</span>
+        <div id="choSlot" class="merge-slot cho-slot">?</div>
+      </div>
+
+      <span class="merge-op">+</span>
+
+      <div class="slot-wrap">
+        <span class="slot-caption jung-cap">주황 모음</span>
+        <div id="jungSlot" class="merge-slot jung-slot">?</div>
+      </div>
+
+      <span class="merge-op">=</span>
+
+      <div class="slot-wrap">
+        <span class="slot-caption res-cap">완성 글자</span>
+        <div id="resultSlot" class="merge-slot result-slot">?</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shift-Free Mini Keyboard -->
+  <section class="keyboard-panel">
+    <div class="kb-row" id="kbRow1"></div>
+    <div class="kb-row" id="kbRow2"></div>
+    <div class="kb-row" id="kbRow3"></div>
+    <div class="kb-caption">
+      카드에 적힌 글자를 보고 <b class="c-blue">파란 자음(ㄱ~ㅎ)</b>과 <b class="c-orange">주황 기본모음(ㅏ, ㅓ, ㅗ, ㅜ, ㅡ, ㅣ)</b>을 눌러 합체해 보세요!
+    </div>
+  </section>
+</div>
+<script>
+(function() {
+  'use strict';
+
+  /* =========================================================================
+     1. HANGUL SYLLABLE HELPERS & 64 CURATED FAMILIAR CARDS (Zero Shift!)
+     ========================================================================= */
+  const CHO_LIST  = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  const JUNG_LIST = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+  const BASIC_VOWELS = new Set(['ㅏ', 'ㅓ', 'ㅗ', 'ㅜ', 'ㅡ', 'ㅣ']);
+
+  function decomposeFirstSyllable(word) {
+    const ch = word.charCodeAt(0) - 0xAC00;
+    const choIdx = Math.floor(ch / 588);
+    const jungIdx = Math.floor((ch % 588) / 28);
+    return {
+      syllable: word[0],
+      rest: word.slice(1),
+      cho: CHO_LIST[choIdx],
+      jung: JUNG_LIST[jungIdx]
+    };
+  }
+
+  function combineChoJung(cho, jung) {
+    const cIdx = CHO_LIST.indexOf(cho);
+    const jIdx = JUNG_LIST.indexOf(jung);
+    if (cIdx < 0 || jIdx < 0) return '';
+    return String.fromCharCode(0xAC00 + cIdx * 588 + jIdx * 28);
+  }
+
+  const CUSTOM_SVGS = {
+    plum: `<svg viewBox="0 0 140 140" width="100%" height="100%">
+      <circle cx="70" cy="79" r="43" fill="#C2255C"/>
+      <path d="M70 38 Q56 75 70 120" fill="none" stroke="#86183F" stroke-width="3.2" opacity="0.55"/>
+      <ellipse cx="52" cy="64" rx="12" ry="8" fill="#F783AC" opacity="0.55" transform="rotate(-25 52 64)"/>
+      <path d="M70 24 L70 40" stroke="#5D4037" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M71 33 Q92 22 100 36 Q84 46 71 33 Z" fill="#51CF66" stroke="#2B8A3E" stroke-width="2"/>
+    </svg>`,
+    pumpkin: `<svg viewBox="0 0 140 140" width="100%" height="100%">
+      <path d="M68 24 Q74 16 82 22" fill="none" stroke="#37B24D" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="44" cy="80" rx="24" ry="34" fill="#F76707" stroke="#D9480F" stroke-width="2.5"/>
+      <ellipse cx="96" cy="80" rx="24" ry="34" fill="#F76707" stroke="#D9480F" stroke-width="2.5"/>
+      <ellipse cx="57" cy="82" rx="24" ry="37" fill="#FD7E14" stroke="#D9480F" stroke-width="2.5"/>
+      <ellipse cx="83" cy="82" rx="24" ry="37" fill="#FD7E14" stroke="#D9480F" stroke-width="2.5"/>
+      <ellipse cx="70" cy="83" rx="22" ry="38" fill="#FF922B" stroke="#D9480F" stroke-width="2.5"/>
+    </svg>`,
+    excavator: `<svg viewBox="0 0 140 140" width="100%" height="100%">
+      <rect x="20" y="98" width="76" height="18" rx="9" fill="#343A40"/>
+      <circle cx="32" cy="107" r="5" fill="#ADB5BD"/><circle cx="58" cy="107" r="5" fill="#ADB5BD"/><circle cx="84" cy="107" r="5" fill="#ADB5BD"/>
+      <rect x="26" y="68" width="58" height="28" rx="6" fill="#FAB005" stroke="#E67700" stroke-width="2.5"/>
+      <rect x="52" y="52" width="28" height="22" rx="4" fill="#FCC419" stroke="#E67700" stroke-width="2.5"/>
+      <rect x="56" y="56" width="20" height="13" rx="2" fill="#D0EBFF"/>
+      <path d="M80 68 L104 36 L122 64" fill="none" stroke="#F59F00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M114 64 L130 68 Q128 86 110 84 Z" fill="#495057"/>
+    </svg>`,
+    slide: `<svg viewBox="0 0 140 140" width="100%" height="100%">
+      <line x1="28" y1="36" x2="28" y2="118" stroke="#339AF0" stroke-width="7" stroke-linecap="round"/>
+      <line x1="48" y1="36" x2="48" y2="118" stroke="#339AF0" stroke-width="7" stroke-linecap="round"/>
+      <line x1="28" y1="56" x2="48" y2="56" stroke="#74C0FC" stroke-width="5"/>
+      <line x1="28" y1="78" x2="48" y2="78" stroke="#74C0FC" stroke-width="5"/>
+      <line x1="28" y1="100" x2="48" y2="100" stroke="#74C0FC" stroke-width="5"/>
+      <path d="M24 36 Q24 22 38 22 Q52 22 52 36" fill="none" stroke="#1C7ED6" stroke-width="5" stroke-linecap="round"/>
+      <path d="M46 38 C76 38, 86 112, 122 114" fill="none" stroke="#FF6B6B" stroke-width="15" stroke-linecap="round"/>
+      <path d="M46 38 C76 38, 86 112, 122 114" fill="none" stroke="#FFD43B" stroke-width="7" stroke-linecap="round"/>
+    </svg>`
+  };
+
+  const SYS_VOICES = [["vo_sys_01", "시작 인사", "하담아 안녕 지금부터 자음과 모음을 신나게 합체해 보자!"], ["vo_sys_02", "정답 칭찬 1", "딩동댕 맞았어 정말 잘 찾았네!"], ["vo_sys_03", "정답 칭찬 2", "우와 정답이야 참 잘했어!"], ["vo_sys_04", "정답 칭찬 3", "맞았어 글자 합체 성공이야!"], ["vo_sys_05", "정답 칭찬 4", "짝짝짝 아주 멋지게 맞췄어!"], ["vo_sys_06", "3연속 최고 칭찬 1", "우와 하담이 최고 글자 합체 정말 잘하네!"], ["vo_sys_07", "3연속 최고 칭찬 2", "짝짝짝 우리 하담이 진짜 최고야!"], ["vo_sys_08", "3연속 최고 칭찬 3", "대단해 하담아 자음과 모음을 척척 맞추네!"]];
+  const RAW_CARDS  = [
+  [
+    "vo_card_01",
+    "사과",
+    "fruit",
+    "🍎",
+    "",
+    "아삭아삭 맛있는 사과야!",
+    "아삭아삭"
+  ],
+  [
+    "vo_card_02",
+    "수박",
+    "fruit",
+    "🍉",
+    "",
+    "시원하고 커다란 수박이야!",
+    "시원 아삭"
+  ],
+  [
+    "vo_card_03",
+    "바나나",
+    "fruit",
+    "🍌",
+    "",
+    "길쭉길쭉 달콤한 바나나야!",
+    "냠냠 달콤"
+  ],
+  [
+    "vo_card_04",
+    "포도",
+    "fruit",
+    "🍇",
+    "",
+    "송이송이 새콤달콤 포도야!",
+    "톡톡 새콤달콤"
+  ],
+  [
+    "vo_card_05",
+    "파인애플",
+    "fruit",
+    "🍍",
+    "",
+    "상큼하고 달콤한 파인애플이야!",
+    "상큼 달콤"
+  ],
+  [
+    "vo_card_06",
+    "오렌지",
+    "fruit",
+    "🍊",
+    "",
+    "동글동글 상큼한 오렌지야!",
+    "상큼 톡톡"
+  ],
+  [
+    "vo_card_07",
+    "키위",
+    "fruit",
+    "🥝",
+    "",
+    "새콤달콤 초록색 키위야!",
+    "새콤 달콤"
+  ],
+  [
+    "vo_card_08",
+    "토마토",
+    "fruit",
+    "🍅",
+    "",
+    "동글동글 빨간 토마토야!",
+    "탱글탱글"
+  ],
+  [
+    "vo_card_09",
+    "자두",
+    "fruit",
+    "",
+    "plum",
+    "새콤달콤 맛있는 자두야!",
+    "새콤 달콤"
+  ],
+  [
+    "vo_card_10",
+    "오이",
+    "fruit",
+    "🥒",
+    "",
+    "아삭아삭 시원한 오이야!",
+    "아삭아삭"
+  ],
+  [
+    "vo_card_11",
+    "고구마",
+    "fruit",
+    "🍠",
+    "",
+    "호호 달콤한 고구마야!",
+    "호호 달콤"
+  ],
+  [
+    "vo_card_12",
+    "호박",
+    "fruit",
+    "",
+    "pumpkin",
+    "동글동글 주황색 호박이야!",
+    "달콤 포근"
+  ],
+  [
+    "vo_card_13",
+    "피자",
+    "fruit",
+    "🍕",
+    "",
+    "치즈가 쭉 늘어나는 피자야!",
+    "쭉쭉 냠냠"
+  ],
+  [
+    "vo_card_14",
+    "치즈",
+    "fruit",
+    "🧀",
+    "",
+    "노랗고 고소한 치즈야!",
+    "고소 냠냠"
+  ],
+  [
+    "vo_card_15",
+    "도넛",
+    "fruit",
+    "🍩",
+    "",
+    "동그랗고 달콤한 도넛이야!",
+    "달콤 폭신"
+  ],
+  [
+    "vo_card_16",
+    "쿠키",
+    "fruit",
+    "🍪",
+    "",
+    "바삭바삭 맛있는 쿠키야!",
+    "바삭바삭"
+  ],
+  [
+    "vo_card_17",
+    "사탕",
+    "fruit",
+    "🍬",
+    "",
+    "입안에서 사르르 녹는 사탕이야!",
+    "달콤 사르르"
+  ],
+  [
+    "vo_card_18",
+    "초콜릿",
+    "fruit",
+    "🍫",
+    "",
+    "달콤하고 맛있는 초콜릿이야!",
+    "사르르 달콤"
+  ],
+  [
+    "vo_card_19",
+    "아이스크림",
+    "fruit",
+    "🍦",
+    "",
+    "차갑고 달콤한 아이스크림이야!",
+    "시원 달콤"
+  ],
+  [
+    "vo_card_20",
+    "우유",
+    "fruit",
+    "🥛",
+    "",
+    "키가 쑥쑥 자라는 우유야!",
+    "꿀꺽 튼튼"
+  ],
+  [
+    "vo_card_21",
+    "사자",
+    "animal",
+    "🦁",
+    "",
+    "어흥 용감한 사자야!",
+    "어흥"
+  ],
+  [
+    "vo_card_22",
+    "호랑이",
+    "animal",
+    "🐯",
+    "",
+    "어흥 줄무늬가 멋진 호랑이야!",
+    "어흥"
+  ],
+  [
+    "vo_card_23",
+    "코끼리",
+    "animal",
+    "🐘",
+    "",
+    "코가 길쭉한 코끼리야!",
+    "뿌우"
+  ],
+  [
+    "vo_card_24",
+    "기린",
+    "animal",
+    "🦒",
+    "",
+    "목이 아주 긴 기린이야!",
+    "성큼성큼"
+  ],
+  [
+    "vo_card_25",
+    "토끼",
+    "animal",
+    "🐰",
+    "",
+    "깡총깡총 귀여운 토끼야!",
+    "깡총깡총"
+  ],
+  [
+    "vo_card_26",
+    "고양이",
+    "animal",
+    "🐱",
+    "",
+    "야옹야옹 귀여운 고양이야!",
+    "야옹"
+  ],
+  [
+    "vo_card_27",
+    "오리",
+    "animal",
+    "🦆",
+    "",
+    "꽥꽥 헤엄치는 오리야!",
+    "꽥꽥"
+  ],
+  [
+    "vo_card_28",
+    "소",
+    "animal",
+    "🐮",
+    "",
+    "음매 하고 우는 소야!",
+    "음매"
+  ],
+  [
+    "vo_card_29",
+    "하마",
+    "animal",
+    "🦛",
+    "",
+    "입이 아주 커다란 하마야!",
+    "아함 첨벙"
+  ],
+  [
+    "vo_card_30",
+    "다람쥐",
+    "animal",
+    "🐿️",
+    "",
+    "도토리를 좋아하는 다람쥐야!",
+    "오물오물"
+  ],
+  [
+    "vo_card_31",
+    "티라노",
+    "animal",
+    "🦖",
+    "",
+    "크아앙 멋있는 공룡 티라노야!",
+    "크아앙"
+  ],
+  [
+    "vo_card_32",
+    "거북이",
+    "animal",
+    "🐢",
+    "",
+    "엉금엉금 걸어가는 거북이야!",
+    "엉금엉금"
+  ],
+  [
+    "vo_card_33",
+    "고래",
+    "animal",
+    "🐳",
+    "",
+    "바다에서 물을 뿜는 고래야!",
+    "푸우 첨벙"
+  ],
+  [
+    "vo_card_34",
+    "나비",
+    "animal",
+    "🦋",
+    "",
+    "팔랑팔랑 날아가는 나비야!",
+    "팔랑팔랑"
+  ],
+  [
+    "vo_card_35",
+    "무당벌레",
+    "animal",
+    "🐞",
+    "",
+    "점박이 무늬가 귀여운 무당벌레야!",
+    "붕붕"
+  ],
+  [
+    "vo_card_36",
+    "거미",
+    "animal",
+    "🕷️",
+    "",
+    "거미줄을 치는 거미야!",
+    "대롱대롱"
+  ],
+  [
+    "vo_card_37",
+    "기차",
+    "vehicle",
+    "🚂",
+    "",
+    "칙칙폭폭 달리는 기차야!",
+    "칙칙폭폭"
+  ],
+  [
+    "vo_card_38",
+    "자동차",
+    "vehicle",
+    "🚗",
+    "",
+    "부릉부릉 멋진 자동차야!",
+    "부릉부릉"
+  ],
+  [
+    "vo_card_39",
+    "버스",
+    "vehicle",
+    "🚌",
+    "",
+    "사람들을 태우고 달리는 버스야!",
+    "부릉 빵빵"
+  ],
+  [
+    "vo_card_40",
+    "트럭",
+    "vehicle",
+    "🚚",
+    "",
+    "커다란 짐을 싣는 트럭이야!",
+    "부릉 영차"
+  ],
+  [
+    "vo_card_41",
+    "비행기",
+    "vehicle",
+    "✈️",
+    "",
+    "하늘 높이 날아가는 비행기야!",
+    "슈웅"
+  ],
+  [
+    "vo_card_42",
+    "로켓",
+    "vehicle",
+    "🚀",
+    "",
+    "우주로 슈웅 날아가는 로켓이야!",
+    "슈우웅"
+  ],
+  [
+    "vo_card_43",
+    "자전거",
+    "vehicle",
+    "🚲",
+    "",
+    "따르릉 페달을 밟는 자전거야!",
+    "따르릉"
+  ],
+  [
+    "vo_card_44",
+    "오토바이",
+    "vehicle",
+    "🏍️",
+    "",
+    "쌩쌩 멋지게 달리는 오토바이야!",
+    "부르릉"
+  ],
+  [
+    "vo_card_45",
+    "소방차",
+    "vehicle",
+    "🚒",
+    "",
+    "삐뽀삐뽀 불을 끄는 소방차야!",
+    "삐뽀삐뽀"
+  ],
+  [
+    "vo_card_46",
+    "구급차",
+    "vehicle",
+    "🚑",
+    "",
+    "아픈 사람을 도와주는 구급차야!",
+    "삐뽀삐뽀"
+  ],
+  [
+    "vo_card_47",
+    "포크레인",
+    "vehicle",
+    "",
+    "excavator",
+    "땅을 영차 파는 포크레인이야!",
+    "영차 덜컹"
+  ],
+  [
+    "vo_card_48",
+    "지하철",
+    "vehicle",
+    "🚇",
+    "",
+    "터널을 쌩쌩 달리는 지하철이야!",
+    "덜컹 슈웅"
+  ],
+  [
+    "vo_card_49",
+    "가방",
+    "object",
+    "🎒",
+    "",
+    "어깨에 메는 멋진 가방이야!",
+    "영차 출발"
+  ],
+  [
+    "vo_card_50",
+    "모자",
+    "object",
+    "🧢",
+    "",
+    "머리에 쏙 쓰는 모자야!",
+    "쏙 멋지다"
+  ],
+  [
+    "vo_card_51",
+    "우산",
+    "object",
+    "☂️",
+    "",
+    "비 올 때 활짝 펴는 우산이야!",
+    "활짝 톡톡"
+  ],
+  [
+    "vo_card_52",
+    "시계",
+    "object",
+    "⏰",
+    "",
+    "째깍째깍 시간을 알려주는 시계야!",
+    "째깍째깍"
+  ],
+  [
+    "vo_card_53",
+    "로봇",
+    "object",
+    "🤖",
+    "",
+    "삐리삐리 멋있는 로봇이야!",
+    "삐리삐리"
+  ],
+  [
+    "vo_card_54",
+    "피아노",
+    "object",
+    "🎹",
+    "",
+    "도레미 예쁜 소리가 나는 피아노야!",
+    "도레미"
+  ],
+  [
+    "vo_card_55",
+    "드럼",
+    "object",
+    "🥁",
+    "",
+    "둥둥 신나게 두드리는 드럼이야!",
+    "둥둥 챙챙"
+  ],
+  [
+    "vo_card_56",
+    "카메라",
+    "object",
+    "📷",
+    "",
+    "찰칵 사진을 찍는 카메라야!",
+    "찰칵"
+  ],
+  [
+    "vo_card_57",
+    "비누",
+    "object",
+    "🧼",
+    "",
+    "보글보글 손을 씻는 비누야!",
+    "보글보글"
+  ],
+  [
+    "vo_card_58",
+    "가위",
+    "object",
+    "✂️",
+    "",
+    "종이를 싹둑 오리는 가위야!",
+    "싹둑싹둑"
+  ],
+  [
+    "vo_card_59",
+    "구두",
+    "object",
+    "👞",
+    "",
+    "발에 신고 걷는 멋진 구두야!",
+    "또각또각"
+  ],
+  [
+    "vo_card_60",
+    "크레파스",
+    "object",
+    "🖍️",
+    "",
+    "알록달록 그림 그리는 크레파스야!",
+    "쓱싹 알록달록"
+  ],
+  [
+    "vo_card_61",
+    "무지개",
+    "object",
+    "🌈",
+    "",
+    "하늘에 뜬 알록달록 무지개야!",
+    "알록달록 반짝"
+  ],
+  [
+    "vo_card_62",
+    "구름",
+    "object",
+    "☁️",
+    "",
+    "하늘에 두둥실 떠 있는 구름이야!",
+    "뭉게뭉게"
+  ],
+  [
+    "vo_card_63",
+    "나무",
+    "object",
+    "🌳",
+    "",
+    "초록 잎이 무성한 나무야!",
+    "쑥쑥 싱그러워"
+  ],
+  [
+    "vo_card_64",
+    "미끄럼틀",
+    "object",
+    "",
+    "slide",
+    "슈웅 신나게 내려오는 미끄럼틀이야!",
+    "슈우웅 신난다"
+  ]
+];
+
+  const KO_CARDS = RAW_CARDS.map(row => {
+    const word = row[1];
+    const d = decomposeFirstSyllable(word);
+    return {
+      voiceId: row[0],
+      word,
+      cat: row[2],
+      emoji: row[3],
+      svg: row[4],
+      introLine: row[5],
+      mimetic: row[6],
+      targetSyllable: d.syllable,
+      rest: d.rest,
+      targetCho: d.cho,
+      targetJung: d.jung
+    };
+  });
+
+  const CAT_LABELS = {
+    fruit: '🍎 과일·간식·음식',
+    animal: '🦁 동물·공룡·곤충',
+    vehicle: '🚒 탈것·중장비',
+    object: '🎈 사물·자연'
+  };
+
+  /* =========================================================================
+     2. SHIFT-FREE 2-BEOLSIK KEYBOARD LAYOUT
+     ========================================================================= */
+  const KB_LAYOUT = [
+    [
+      { code:'KeyQ', ko:'ㅂ', en:'Q', kind:'cho' },
+      { code:'KeyW', ko:'ㅈ', en:'W', kind:'cho' },
+      { code:'KeyE', ko:'ㄷ', en:'E', kind:'cho' },
+      { code:'KeyR', ko:'ㄱ', en:'R', kind:'cho' },
+      { code:'KeyT', ko:'ㅅ', en:'T', kind:'cho' },
+      { code:'KeyY', ko:'ㅛ', en:'Y', kind:'jung-extra' },
+      { code:'KeyU', ko:'ㅕ', en:'U', kind:'jung-extra' },
+      { code:'KeyI', ko:'ㅑ', en:'I', kind:'jung-extra' },
+      { code:'KeyO', ko:'ㅐ', en:'O', kind:'jung-extra' },
+      { code:'KeyP', ko:'ㅔ', en:'P', kind:'jung-extra' }
+    ],
+    [
+      { code:'KeyA', ko:'ㅁ', en:'A', kind:'cho' },
+      { code:'KeyS', ko:'ㄴ', en:'S', kind:'cho' },
+      { code:'KeyD', ko:'ㅇ', en:'D', kind:'cho' },
+      { code:'KeyF', ko:'ㄹ', en:'F', kind:'cho' },
+      { code:'KeyG', ko:'ㅎ', en:'G', kind:'cho' },
+      { code:'KeyH', ko:'ㅗ', en:'H', kind:'jung-basic' },
+      { code:'KeyJ', ko:'ㅓ', en:'J', kind:'jung-basic' },
+      { code:'KeyK', ko:'ㅏ', en:'K', kind:'jung-basic' },
+      { code:'KeyL', ko:'ㅣ', en:'L', kind:'jung-basic' }
+    ],
+    [
+      { code:'KeyZ', ko:'ㅋ', en:'Z', kind:'cho' },
+      { code:'KeyX', ko:'ㅌ', en:'X', kind:'cho' },
+      { code:'KeyC', ko:'ㅊ', en:'C', kind:'cho' },
+      { code:'KeyV', ko:'ㅍ', en:'V', kind:'cho' },
+      { code:'KeyB', ko:'ㅠ', en:'B', kind:'jung-extra' },
+      { code:'KeyN', ko:'ㅜ', en:'N', kind:'jung-basic' },
+      { code:'KeyM', ko:'ㅡ', en:'M', kind:'jung-basic' },
+      { code:'HangulMode', special:'hanyoung', label:'한 / 영', sub:'한글 상태 확인', wide:true }
+    ]
+  ];
+
+  const CODE_TO_KEY = {};
+  const JAMO_TO_CODE = {};
+
+  KB_LAYOUT.forEach(row => row.forEach(k => {
+    CODE_TO_KEY[k.code] = k;
+    if (k.ko) JAMO_TO_CODE[k.ko] = k.code;
+  }));
+
+  /* =========================================================================
+     3. PROCEDURAL WEB AUDIO SYNTHESIZER (Marimba & Celebration SFX)
+     ========================================================================= */
+  const AudioFX = {
+    ctx: null,
+    enabled: true,
+    lastNoteAt: 0,
+    init() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    },
+    tone(freq, dur, type = 'sine', vol = 0.16, delay = 0) {
+      if (!this.enabled || !this.ctx) return;
+      const now = this.ctx.currentTime + delay;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.014);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    },
+    playPop() {
+      this.init();
+      this.tone(392, 0.11, 'triangle', 0.15, 0);
+      this.tone(587.33, 0.16, 'sine', 0.17, 0.055);
+    },
+    playChoSnap() {
+      this.init();
+      const t = performance.now();
+      if (t - this.lastNoteAt < 45) return;
+      this.lastNoteAt = t;
+      this.tone(523.25, 0.13, 'triangle', 0.17, 0);
+    },
+    playJungSnap() {
+      this.init();
+      const t = performance.now();
+      if (t - this.lastNoteAt < 45) return;
+      this.lastNoteAt = t;
+      this.tone(659.25, 0.14, 'triangle', 0.17, 0);
+    },
+    playSoftNudge() {
+      this.init();
+      this.tone(392.00, 0.11, 'sine', 0.12, 0);
+      this.tone(349.23, 0.15, 'sine', 0.12, 0.085);
+    },
+    playImeAlert() {
+      this.init();
+      this.tone(587.33, 0.1, 'sine', 0.12, 0);
+      this.tone(493.88, 0.14, 'sine', 0.12, 0.08);
+    },
+    playCorrect() {
+      this.init();
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => this.tone(n, 0.22, 'triangle', 0.19, i * 0.07));
+    },
+    playFanfare() {
+      this.init();
+      const seq = [
+        { f: 523.25, d: 0.14, t: 0.00 },
+        { f: 659.25, d: 0.14, t: 0.11 },
+        { f: 783.99, d: 0.14, t: 0.22 },
+        { f: 1046.50, d: 0.36, t: 0.33 },
+        { f: 783.99, d: 0.14, t: 0.52 },
+        { f: 1046.50, d: 0.52, t: 0.65 }
+      ];
+      seq.forEach(s => this.tone(s.f, s.d, 'triangle', 0.22, s.t));
+    }
+  };
+
+  /* =========================================================================
+     4. STUDIO VOICE FILE PLAYER (voices/*.wav | *.mp3 + Auto Path Detection)
+     ========================================================================= */
+  const StudioVoice = {
+    enabled: true,
+    token: 0,
+    activeAudio: null,
+    resolvedBase: null,  // e.g. { dir: './voices/', ext: '.wav' }
+    probed: false,
+    cache: new Map(),
+    koFallbackVoice: null,
+
+    refreshFallbackVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const list = window.speechSynthesis.getVoices() || [];
+      const koList = list.filter(v => /ko/i.test(v.lang));
+      this.koFallbackVoice =
+        koList.find(v => /SunHi/i.test(v.name) && /Natural|Online/i.test(v.name)) ||
+        koList.find(v => /Natural|Online/i.test(v.name)) ||
+        koList.find(v => /Google/i.test(v.name)) ||
+        koList[0] || null;
+    },
+
+    updateBadge(isStudio) {
+      const badge = document.getElementById('voiceStatusBadge');
+      if (!badge) return;
+      if (isStudio) {
+        badge.className = 'voice-badge';
+        badge.textContent = '🎙️ 성우 음성 연결됨';
+      } else {
+        badge.className = 'voice-badge fallback';
+        badge.textContent = '🔊 기본 음성 (voices 폴더 대기)';
+      }
+    },
+
+    stop() {
+      this.token++;
+      if (this.activeAudio) {
+        try {
+          this.activeAudio.pause();
+          this.activeAudio.currentTime = 0;
+        } catch (e) {}
+        this.activeAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    },
+
+    tryLoadAudioUrl(url) {
+      return new Promise((resolve) => {
+        const a = new Audio();
+        let settled = false;
+        const done = (ok) => {
+          if (settled) return;
+          settled = true;
+          a.oncanplaythrough = null;
+          a.onloadeddata = null;
+          a.onerror = null;
+          resolve(ok ? a : null);
+        };
+        const timer = setTimeout(() => done(false), 1800);
+        a.preload = 'auto';
+        a.oncanplaythrough = () => { clearTimeout(timer); done(true); };
+        a.onloadeddata = () => { clearTimeout(timer); done(true); };
+        a.onerror = () => { clearTimeout(timer); done(false); };
+        a.src = url;
+        a.load();
+      });
+    },
+
+    async resolveAudioForId(voiceId) {
+      if (this.cache.has(voiceId)) {
+        return this.cache.get(voiceId);
+      }
+
+      // If base path already discovered, try it directly first
+      if (this.resolvedBase) {
+        const url = `${this.resolvedBase.dir}${voiceId}${this.resolvedBase.ext}`;
+        const a = await this.tryLoadAudioUrl(url);
+        if (a) {
+          this.cache.set(voiceId, url);
+          this.updateBadge(true);
+          return url;
+        }
+      }
+
+      // Auto-probe common folder layouts so upload structure never trips Dad up!
+      const dirs = ['./voices/', './voices/voices/', './'];
+      const exts = ['.wav', '.mp3'];
+
+      for (let d = 0; d < dirs.length; d++) {
+        for (let x = 0; x < exts.length; x++) {
+          const url = `${dirs[d]}${voiceId}${exts[x]}`;
+          const a = await this.tryLoadAudioUrl(url);
+          if (a) {
+            this.resolvedBase = { dir: dirs[d], ext: exts[x] };
+            this.cache.set(voiceId, url);
+            this.updateBadge(true);
+            return url;
+          }
+        }
+      }
+
+      if (!this.resolvedBase) this.updateBadge(false);
+      return null;
+    },
+
+    async preloadId(voiceId) {
+      if (!voiceId || this.cache.has(voiceId)) return;
+      await this.resolveAudioForId(voiceId);
+    },
+
+    playSequence(items, onComplete) {
+      // items: Array of { voiceId, fallbackText, onStart }
+      this.stop();
+      const myToken = this.token;
+      const list = Array.isArray(items) ? items : [items];
+
+      if (!this.enabled || list.length === 0) {
+        setTimeout(() => {
+          if (this.token === myToken && onComplete) onComplete();
+        }, 350);
+        return;
+      }
+
+      let idx = 0;
+      const next = async () => {
+        if (this.token !== myToken) return;
+        if (idx >= list.length) {
+          if (onComplete) onComplete();
+          return;
+        }
+        const seg = list[idx++];
+        if (seg.onStart) seg.onStart();
+
+        const audioUrl = seg.voiceId ? await this.resolveAudioForId(seg.voiceId) : null;
+        if (this.token !== myToken) return;
+
+        if (audioUrl) {
+          const audio = new Audio(audioUrl);
+          this.activeAudio = audio;
+          let finished = false;
+          const finishOnce = () => {
+            if (finished || this.token !== myToken) return;
+            finished = true;
+            clearTimeout(watchdog);
+            next();
+          };
+          const watchdog = setTimeout(finishOnce, 7000);
+          audio.onended = finishOnce;
+          audio.onerror = finishOnce;
+          try {
+            await audio.play();
+          } catch (e) {
+            finishOnce();
+          }
+          return;
+        }
+
+        // Fallback to browser TTS ONLY when voice file isn't uploaded yet
+        if ('speechSynthesis' in window && seg.fallbackText) {
+          let finished = false;
+          const finishOnce = () => {
+            if (finished || this.token !== myToken) return;
+            finished = true;
+            clearTimeout(watchdog);
+            next();
+          };
+          const estMs = Math.max(1500, seg.fallbackText.length * 190 + 800);
+          const watchdog = setTimeout(finishOnce, estMs);
+          try {
+            const u = new SpeechSynthesisUtterance(seg.fallbackText);
+            u.lang = 'ko-KR';
+            if (this.koFallbackVoice) u.voice = this.koFallbackVoice;
+            u.pitch = 1.0;
+            u.rate = 0.98;
+            u.onend = finishOnce;
+            u.onerror = finishOnce;
+            window.speechSynthesis.speak(u);
+          } catch (err) {
+            finishOnce();
+          }
+        } else {
+          setTimeout(next, 350);
+        }
+      };
+
+      next();
+    }
+  };
+
+  if ('speechSynthesis' in window) {
+    StudioVoice.refreshFallbackVoices();
+    window.speechSynthesis.onvoiceschanged = () => StudioVoice.refreshFallbackVoices();
+  }
+  // Probe vo_sys_01 quietly on page load to update badge immediately
+  StudioVoice.preloadId('vo_sys_01');
+
+  /* =========================================================================
+     5. CONFETTI CANVAS
+     ========================================================================= */
+  const Confetti = {
+    canvas: document.getElementById('confettiCanvas'),
+    ctx: null,
+    particles: [],
+    rafId: null,
+    init() {
+      this.ctx = this.canvas.getContext('2d');
+      const resize = () => {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      };
+      resize();
+      window.addEventListener('resize', resize);
+    },
+    burst(count = 45, big = false) {
+      const colors = ['#FF7A45', '#FFC53D', '#52C41A', '#36CFC9', '#FF85C0', '#597EF7'];
+      const cx = this.canvas.width * 0.5;
+      const cy = this.canvas.height * (big ? 0.36 : 0.44);
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = (big ? 6 : 4) + Math.random() * (big ? 11 : 7);
+        this.particles.push({
+          x: cx + (Math.random() - 0.5) * (big ? 160 : 60),
+          y: cy + (Math.random() - 0.5) * 40,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (big ? 4.5 : 2.8),
+          size: 7 + Math.random() * 8,
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.25,
+          color: colors[i % colors.length],
+          life: 1.0,
+          decay: 0.012 + Math.random() * 0.01
+        });
+      }
+      if (!this.rafId) this.loop();
+    },
+    loop() {
+      const ctx = this.ctx;
+      ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      for (let i = this.particles.length - 1; i >= 0; i--) {
+        const p = this.particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.26;
+        p.vx *= 0.985;
+        p.rot += p.vrot;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          this.particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size * 0.5, -p.size * 0.35, p.size, p.size * 0.7);
+        ctx.restore();
+      }
+      if (this.particles.length > 0) {
+        this.rafId = requestAnimationFrame(() => this.loop());
+      } else {
+        this.rafId = null;
+      }
+    }
+  };
+  Confetti.init();
+
+  /* =========================================================================
+     6. GAME STATE & NO-REPEAT FISHER-YATES SHUFFLE DECK
+     ========================================================================= */
+  const NORMAL_PRAISES = [
+    SYS_VOICES[1], // vo_sys_02
+    SYS_VOICES[2], // vo_sys_03
+    SYS_VOICES[3], // vo_sys_04
+    SYS_VOICES[4]  // vo_sys_05
+  ];
+  const COMBO_PRAISES = [
+    SYS_VOICES[5], // vo_sys_06
+    SYS_VOICES[6], // vo_sys_07
+    SYS_VOICES[7]  // vo_sys_08
+  ];
+
+  const state = {
+    started: false,
+    theme: 'all',
+    showKeyGuide: true,    // Default ON so Hadam sees glowing target keys while learning!
+    stars: 0,
+    combo: 0,
+    praiseIdx: 0,
+    comboPraiseIdx: 0,
+
+    deckQueue: [],
+    deckCursor: 0,
+    lastDealtWord: '',
+
+    choInput: '',
+    jungInput: '',
+    mergedPreview: '',
+
+    imeAlertActive: false,
+    phase: 'IDLE',
+    currentCard: null,
+    idleReplayTimer: null,
+    nextCardTimer: null
+  };
+
+  const dom = {
+    startOverlay: document.getElementById('startOverlay'),
+    startBtn: document.getElementById('startBtn'),
+    deckProgress: document.getElementById('deckProgress'),
+    starScore: document.getElementById('starScore'),
+    dots: [document.getElementById('dot1'), document.getElementById('dot2'), document.getElementById('dot3')],
+    themeGroup: document.getElementById('themeGroup'),
+    guideToggleBtn: document.getElementById('guideToggleBtn'),
+    soundToggleBtn: document.getElementById('soundToggleBtn'),
+    speechBubble: document.getElementById('speechBubble'),
+    flashcard: document.getElementById('flashcard'),
+    catTag: document.getElementById('catTag'),
+    formulaHintChip: document.getElementById('formulaHintChip'),
+    cardArtStage: document.getElementById('cardArtStage'),
+    wordMain: document.getElementById('wordMain'),
+    replayVoiceBtn: document.getElementById('replayVoiceBtn'),
+    imeInput: document.getElementById('imeInput'),
+    choSlot: document.getElementById('choSlot'),
+    jungSlot: document.getElementById('jungSlot'),
+    resultSlot: document.getElementById('resultSlot'),
+    praiseBanner: document.getElementById('praiseBanner'),
+    kbRows: [document.getElementById('kbRow1'), document.getElementById('kbRow2'), document.getElementById('kbRow3')]
+  };
+
+  function buildShuffledDeck() {
+    const pool = (state.theme === 'all')
+      ? KO_CARDS.slice()
+      : KO_CARDS.filter(c => c.cat === state.theme);
+
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = pool[i];
+      pool[i] = pool[j];
+      pool[j] = tmp;
+    }
+
+    if (pool.length > 1 && pool[0].word === state.lastDealtWord) {
+      const swapIdx = 1 + Math.floor(Math.random() * (pool.length - 1));
+      const tmp = pool[0];
+      pool[0] = pool[swapIdx];
+      pool[swapIdx] = tmp;
+    }
+
+    state.deckQueue = pool;
+    state.deckCursor = 0;
+  }
+
+  function drawNextCardFromDeck() {
+    if (!state.deckQueue.length || state.deckCursor >= state.deckQueue.length) {
+      buildShuffledDeck();
+    }
+    const card = state.deckQueue[state.deckCursor];
+    state.deckCursor += 1;
+    state.lastDealtWord = card.word;
+    dom.deckProgress.textContent = `카드 ${state.deckCursor} / ${state.deckQueue.length}`;
+
+    // Preload the upcoming card's voice file in the background!
+    const nextPeek = state.deckQueue[state.deckCursor];
+    if (nextPeek) StudioVoice.preloadId(nextPeek.voiceId);
+
+    return card;
+  }
+
+  function clearTimers() {
+    if (state.idleReplayTimer) { clearTimeout(state.idleReplayTimer); state.idleReplayTimer = null; }
+    if (state.nextCardTimer) { clearTimeout(state.nextCardTimer); state.nextCardTimer = null; }
+  }
+
+  function setSpeechBubble(text, styleClass = '') {
+    dom.speechBubble.className = 'speech-bubble pop' + (styleClass ? ' ' + styleClass : '');
+    dom.speechBubble.textContent = text;
+    setTimeout(() => dom.speechBubble.classList.remove('pop'), 220);
+  }
+
+  function updateScoreUI() {
+    dom.starScore.textContent = state.stars;
+    dom.dots.forEach((d, idx) => d.classList.toggle('filled', idx < state.combo));
+  }
+
+  /* =========================================================================
+     7. MINI KEYBOARD & TARGET KEY HIGHLIGHTS
+     ========================================================================= */
+  const keyElementsByCode = {};
+
+  function renderKeyboard() {
+    KB_LAYOUT.forEach((row, rIdx) => {
+      const container = dom.kbRows[rIdx];
+      container.innerHTML = '';
+
+      row.forEach(k => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let cls = 'kb-key';
+        if (k.wide) cls += ' wide-key';
+        if (k.kind === 'cho') cls += ' cho-key';
+        else if (k.kind === 'jung-basic') cls += ' jung-basic-key';
+        else if (k.kind === 'jung-extra') cls += ' jung-extra-key';
+        btn.className = cls;
+
+        if (k.special) {
+          btn.innerHTML = `<span class="kb-main-char">${k.label}</span><span class="kb-sub-char">${k.sub}</span>`;
+          btn.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            if (!state.started) { startGame(); return; }
+            setSpeechBubble('⌨️ 키보드 오른쪽 아래 [한/영] 키로 한글 상태를 맞출 수 있어요!', 'ime-bubble');
+            focusImeSoon();
+          });
+        } else {
+          btn.innerHTML = `<span class="kb-main-char">${k.ko}</span><span class="kb-sub-char">${k.en}</span>`;
+          btn.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            if (!state.started) { startGame(); return; }
+            flashKeyByCode(k.code);
+            handleJamoInput(k.ko);
+            focusImeSoon();
+          });
+        }
+
+        container.appendChild(btn);
+        keyElementsByCode[k.code] = btn;
+      });
+    });
+
+    refreshKeyboardHighlights();
+  }
+
+  function flashKeyByCode(code) {
+    const el = keyElementsByCode[code];
+    if (!el) return;
+    el.classList.add('pressed');
+    setTimeout(() => el.classList.remove('pressed'), 140);
+  }
+
+  function clearKeyboardHighlights() {
+    Object.values(keyElementsByCode).forEach(el => {
+      el.classList.remove('hint-target', 'correct-flash', 'ime-alert');
+    });
+  }
+
+  function refreshKeyboardHighlights() {
+    clearKeyboardHighlights();
+
+    if (state.imeAlertActive && keyElementsByCode['HangulMode']) {
+      keyElementsByCode['HangulMode'].classList.add('ime-alert');
+    }
+
+    if (!state.currentCard || state.phase === 'CELEBRATING') return;
+
+    const card = state.currentCard;
+    const bothFilledWrong = !!(state.choInput && state.jungInput && state.mergedPreview !== card.targetSyllable);
+
+    if (!state.showKeyGuide && !bothFilledWrong) return;
+
+    if (state.choInput !== card.targetCho) {
+      const choCode = JAMO_TO_CODE[card.targetCho];
+      if (choCode && keyElementsByCode[choCode]) {
+        keyElementsByCode[choCode].classList.add('hint-target');
+      }
+    }
+    if (state.jungInput !== card.targetJung) {
+      const jungCode = JAMO_TO_CODE[card.targetJung];
+      if (jungCode && keyElementsByCode[jungCode]) {
+        keyElementsByCode[jungCode].classList.add('hint-target');
+      }
+    }
+  }
+
+  /* =========================================================================
+     8. CARD & MERGE SLOTS RENDERING (Full Word Revealed From Start!)
+     ========================================================================= */
+  function renderCardVisual(card, isSolved = false) {
+    dom.flashcard.className = `flashcard cat-${card.cat}`;
+    void dom.flashcard.offsetWidth;
+    dom.flashcard.classList.add(isSolved ? 'correct-anim' : 'appear-anim');
+
+    dom.catTag.textContent = CAT_LABELS[card.cat] || '🎈 그림 카드';
+
+    if (card.svg && CUSTOM_SVGS[card.svg]) {
+      dom.cardArtStage.innerHTML = `<div class="art-svg-wrap">${CUSTOM_SVGS[card.svg]}</div>`;
+    } else {
+      dom.cardArtStage.innerHTML = `<div class="art-emoji">${card.emoji}</div>`;
+    }
+
+    // Always show the formula & full word from the start so Hadam learns visually & follows along!
+    dom.formulaHintChip.innerHTML = `<span class="f-cho">${card.targetCho}</span> + <span class="f-jung">${card.targetJung}</span> = ${card.targetSyllable}`;
+
+    const boxCls = isSolved ? 'word-first-box revealed' : 'word-first-box';
+    dom.wordMain.innerHTML = `<span class="${boxCls}">${card.targetSyllable}</span>${card.rest}`;
+  }
+
+  function renderMergeSlots(isSolved = false) {
+    const card = state.currentCard;
+    dom.choSlot.textContent = state.choInput || '?';
+    dom.jungSlot.textContent = state.jungInput || '?';
+
+    state.mergedPreview = (state.choInput && state.jungInput)
+      ? combineChoJung(state.choInput, state.jungInput)
+      : '';
+    dom.resultSlot.textContent = state.mergedPreview || '?';
+
+    dom.choSlot.className = 'merge-slot cho-slot';
+    dom.jungSlot.className = 'merge-slot jung-slot';
+    dom.resultSlot.className = 'merge-slot result-slot';
+
+    if (!card) return;
+
+    if (isSolved) {
+      dom.choSlot.classList.add('matched-part');
+      dom.jungSlot.classList.add('matched-part');
+      dom.resultSlot.classList.add('result-solved');
+      return;
+    }
+
+    if (state.choInput && state.jungInput && state.mergedPreview !== card.targetSyllable) {
+      dom.choSlot.classList.add(state.choInput === card.targetCho ? 'matched-part' : 'mismatch-part');
+      dom.jungSlot.classList.add(state.jungInput === card.targetJung ? 'matched-part' : 'mismatch-part');
+    } else {
+      if (state.choInput && state.choInput === card.targetCho) dom.choSlot.classList.add('matched-part');
+      if (state.jungInput && state.jungInput === card.targetJung) dom.jungSlot.classList.add('matched-part');
+    }
+  }
+
+  function pulseSlotElement(slotEl) {
+    slotEl.classList.add('pop-in');
+    setTimeout(() => slotEl.classList.remove('pop-in'), 160);
+  }
+
+  /* =========================================================================
+     9. CARD DEALING, STUDIO VOICE INTRO & INSTANT MERGE EVALUATION
+     ========================================================================= */
+  function scheduleIdleVoiceReminder(card) {
+    if (state.idleReplayTimer) clearTimeout(state.idleReplayTimer);
+    state.idleReplayTimer = setTimeout(() => {
+      if (state.currentCard !== card || state.phase !== 'WAITING') return;
+      // Gently replay the warm human voice line instead of robotic TTS!
+      setSpeechBubble(`💡 ${card.introLine}  ('${card.targetCho}' + '${card.targetJung}' = '${card.targetSyllable}')`);
+      StudioVoice.playSequence([{ voiceId: card.voiceId, fallbackText: card.introLine }]);
+    }, 10000);
+  }
+
+  function dealNextCard() {
+    clearTimers();
+    StudioVoice.stop();
+    dom.praiseBanner.classList.remove('show');
+
+    const card = drawNextCardFromDeck();
+    state.currentCard = card;
+    state.choInput = '';
+    state.jungInput = '';
+    state.mergedPreview = '';
+    state.imeAlertActive = false;
+    state.phase = 'WAITING';
+
+    renderCardVisual(card, false);
+    renderMergeSlots(false);
+    refreshKeyboardHighlights();
+    AudioFX.playPop();
+
+    setSpeechBubble(`${card.introLine}  ('${card.targetCho}' + '${card.targetJung}' = '${card.targetSyllable}')`);
+
+    StudioVoice.playSequence(
+      [{ voiceId: card.voiceId, fallbackText: card.introLine }],
+      () => {
+        if (state.currentCard === card && state.phase === 'WAITING') {
+          scheduleIdleVoiceReminder(card);
+        }
+      }
+    );
+  }
+
+  function handleJamoInput(jamo) {
+    if (!jamo || !state.started || !state.currentCard) return;
+    if (state.phase === 'CELEBRATING') return;
+
+    const card = state.currentCard;
+    state.imeAlertActive = false;
+    scheduleIdleVoiceReminder(card);
+
+    if (CHO_LIST.includes(jamo)) {
+      state.choInput = jamo;
+      AudioFX.playChoSnap();
+      renderMergeSlots(false);
+      pulseSlotElement(dom.choSlot);
+      evaluateSlots(card);
+      return;
+    }
+
+    if (JUNG_LIST.includes(jamo)) {
+      if (!BASIC_VOWELS.has(jamo)) {
+        state.jungInput = jamo;
+        AudioFX.playSoftNudge();
+        renderMergeSlots(false);
+        pulseSlotElement(dom.jungSlot);
+        refreshKeyboardHighlights();
+        setSpeechBubble(`💡 오른쪽 주황색 기본 모음 '${card.targetJung}' 키를 눌러 덮어써 볼까?`);
+        return;
+      }
+
+      state.jungInput = jamo;
+      AudioFX.playJungSnap();
+      renderMergeSlots(false);
+      pulseSlotElement(dom.jungSlot);
+      evaluateSlots(card);
+    }
+  }
+
+  function evaluateSlots(card) {
+    if (state.choInput && !state.jungInput) {
+      refreshKeyboardHighlights();
+      if (state.choInput === card.targetCho) {
+        setSpeechBubble(`👍 파란 자음 '${state.choInput}' 맞았어! 이제 주황 모음 '${card.targetJung}' 를 눌러 '${card.targetSyllable}' 를 완성해 볼까?`);
+      } else {
+        setSpeechBubble(`💡 '${card.word}' 의 첫 자음은 파란색 '${card.targetCho}' 이야! '${card.targetCho}' 과 '${card.targetJung}' 를 눌러볼까?`);
+      }
+      return;
+    }
+
+    if (!state.choInput && state.jungInput) {
+      refreshKeyboardHighlights();
+      if (state.jungInput === card.targetJung) {
+        setSpeechBubble(`👍 주황 모음 '${state.jungInput}' 맞았어! 이제 파란 자음 '${card.targetCho}' 을 눌러 '${card.targetSyllable}' 를 완성해 볼까?`);
+      } else {
+        setSpeechBubble(`💡 '${card.word}' 의 첫 모음은 주황색 '${card.targetJung}' 이야! '${card.targetCho}' 과 '${card.targetJung}' 를 눌러볼까?`);
+      }
+      return;
+    }
+
+    const merged = combineChoJung(state.choInput, state.jungInput);
+    state.mergedPreview = merged;
+
+    if (merged === card.targetSyllable) {
+      triggerInstantCorrect(card);
+      return;
+    }
+
+    // Mismatch: gentle visual + musical chime (no robotic TTS interruption!)
+    renderMergeSlots(false);
+    refreshKeyboardHighlights();
+    AudioFX.playSoftNudge();
+
+    if (state.choInput === card.targetCho && state.jungInput !== card.targetJung) {
+      setSpeechBubble(`오, '${merged}' 가 되었네! 자음 '${state.choInput}' 은 맞았으니 주황 모음 '${card.targetJung}' 만 눌러 바꿔볼까?`);
+    } else if (state.jungInput === card.targetJung && state.choInput !== card.targetCho) {
+      setSpeechBubble(`오, '${merged}' 가 되었네! 모음 '${state.jungInput}' 는 맞았으니 파란 자음 '${card.targetCho}' 만 눌러 바꿔볼까?`);
+    } else {
+      setSpeechBubble(`오, '${merged}' 가 되었네! 반짝이는 '${card.targetCho}' + '${card.targetJung}' 를 눌러 '${card.targetSyllable}' 를 만들어볼까?`);
+    }
+  }
+
+  function triggerInstantCorrect(card) {
+    clearTimers();
+    state.phase = 'CELEBRATING';
+
+    state.stars += 1;
+    state.combo += 1;
+    const hitComboPraise = (state.combo >= 3);
+    updateScoreUI();
+
+    renderCardVisual(card, true);
+    renderMergeSlots(true);
+    clearKeyboardHighlights();
+
+    const choCode  = JAMO_TO_CODE[card.targetCho];
+    const jungCode = JAMO_TO_CODE[card.targetJung];
+    if (choCode && keyElementsByCode[choCode]) keyElementsByCode[choCode].classList.add('correct-flash');
+    if (jungCode && keyElementsByCode[jungCode]) keyElementsByCode[jungCode].classList.add('correct-flash');
+
+    AudioFX.playCorrect();
+    Confetti.burst(48, false);
+
+    const praiseItem = NORMAL_PRAISES[state.praiseIdx % NORMAL_PRAISES.length];
+    state.praiseIdx += 1;
+
+    setSpeechBubble(`🎉 ${praiseItem[2]}  (${card.word} · ${card.mimetic}!)`, 'correct-bubble');
+
+    const voiceQueue = [];
+
+    if (hitComboPraise) {
+      const comboItem = COMBO_PRAISES[state.comboPraiseIdx % COMBO_PRAISES.length];
+      state.comboPraiseIdx += 1;
+      voiceQueue.push({
+        voiceId: comboItem[0],
+        fallbackText: comboItem[2],
+        onStart: () => {
+          AudioFX.playFanfare();
+          Confetti.burst(96, true);
+          dom.praiseBanner.textContent = `🏆 ${comboItem[2]} 🏆`;
+          dom.praiseBanner.classList.add('show');
+          setSpeechBubble(`🏆 ${comboItem[2]}`, 'praise-bubble');
+          state.combo = 0;
+          updateScoreUI();
+        }
+      });
+    } else {
+      voiceQueue.push({
+        voiceId: praiseItem[0],
+        fallbackText: praiseItem[2]
+      });
+    }
+
+    StudioVoice.playSequence(voiceQueue, () => {
+      if (state.phase !== 'CELEBRATING' || state.currentCard !== card) return;
+      state.nextCardTimer = setTimeout(() => {
+        if (state.phase !== 'CELEBRATING' || state.currentCard !== card) return;
+        dom.praiseBanner.classList.remove('show');
+        dealNextCard();
+      }, hitComboPraise ? 1050 : 800);
+    });
+  }
+
+  /* =========================================================================
+     10. PHYSICAL KEYBOARD & 한/영 IME DETECTION
+     ========================================================================= */
+  function focusImeSoon() {
+    if (!state.started) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement !== dom.imeInput) {
+        try { dom.imeInput.focus({ preventScroll: true }); } catch (e) {}
+      }
+    });
+  }
+
+  function clearHiddenImeValue() {
+    setTimeout(() => {
+      try {
+        dom.imeInput.blur();
+        dom.imeInput.value = '';
+        if (state.started) dom.imeInput.focus({ preventScroll: true });
+      } catch (e) {}
+    }, 0);
+  }
+
+  dom.imeInput.addEventListener('input', clearHiddenImeValue);
+
+  window.addEventListener('keydown', (e) => {
+    if (!state.started) {
+      const ignoreKeys = ['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'HangulMode', 'Tab', 'Escape'];
+      if (ignoreKeys.includes(e.key)) return;
+      e.preventDefault();
+      startGame();
+      return;
+    }
+
+    if (e.repeat) {
+      e.preventDefault();
+      return;
+    }
+
+    if (e.key === 'HangulMode' || e.code === 'Lang1' || e.keyCode === 21) {
+      flashKeyByCode('HangulMode');
+      if (state.imeAlertActive) {
+        state.imeAlertActive = false;
+        refreshKeyboardHighlights();
+        if (state.currentCard) {
+          setSpeechBubble(`👍 한글 전환 완료! '${state.currentCard.targetCho}' + '${state.currentCard.targetJung}' 를 눌러 '${state.currentCard.targetSyllable}' 를 만들어볼까?`);
+        }
+      }
+      focusImeSoon();
+      return;
+    }
+
+    if (e.code === 'Backspace' || e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') {
+      e.preventDefault();
+      clearHiddenImeValue();
+      return;
+    }
+
+    const keyMeta = CODE_TO_KEY[e.code];
+    if (!keyMeta || keyMeta.special) return;
+
+    flashKeyByCode(e.code);
+
+    if (!e.ctrlKey && !e.altKey && !e.metaKey && /^[a-zA-Z]$/.test(e.key) && !e.isComposing && e.keyCode !== 229) {
+      e.preventDefault();
+      clearHiddenImeValue();
+      state.imeAlertActive = true;
+      refreshKeyboardHighlights();
+      AudioFX.playImeAlert();
+      setSpeechBubble(`🔤 영어 '${e.key}' 상태예요! 키보드 오른쪽 아래 [한/영] 키를 한 번 눌러주세요!`, 'ime-bubble');
+      return;
+    }
+
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+    clearHiddenImeValue();
+    handleJamoInput(keyMeta.ko);
+  });
+
+  document.addEventListener('pointerup', focusImeSoon);
+
+  /* =========================================================================
+     11. UI CONTROLS & GAME START
+     ========================================================================= */
+  function startGame() {
+    if (state.started) return;
+    state.started = true;
+    AudioFX.init();
+    StudioVoice.refreshFallbackVoices();
+    dom.startOverlay.style.display = 'none';
+    buildShuffledDeck();
+    focusImeSoon();
+    AudioFX.playCorrect();
+
+    const greet = SYS_VOICES[0]; // vo_sys_01
+    setSpeechBubble(`🌟 ${greet[2]}`);
+
+    // Preload first card voice while greeting plays!
+    if (state.deckQueue[0]) StudioVoice.preloadId(state.deckQueue[0].voiceId);
+
+    StudioVoice.playSequence(
+      [{ voiceId: greet[0], fallbackText: greet[2] }],
+      () => dealNextCard()
+    );
+  }
+
+  dom.startBtn.addEventListener('click', startGame);
+
+  dom.themeGroup.querySelectorAll('[data-theme]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.theme = btn.dataset.theme;
+      dom.themeGroup.querySelectorAll('[data-theme]').forEach(b => b.classList.remove('theme-active'));
+      btn.classList.add('theme-active');
+      buildShuffledDeck();
+      if (state.started) dealNextCard();
+      focusImeSoon();
+    });
+  });
+
+  dom.guideToggleBtn.addEventListener('click', () => {
+    state.showKeyGuide = !state.showKeyGuide;
+    dom.guideToggleBtn.textContent = state.showKeyGuide ? '🐣 키보드 불빛 켜짐' : '💡 글자만 보고 찾기';
+    dom.guideToggleBtn.classList.toggle('active', state.showKeyGuide);
+    refreshKeyboardHighlights();
+    focusImeSoon();
+  });
+
+  dom.soundToggleBtn.addEventListener('click', () => {
+    const nextOn = !AudioFX.enabled;
+    AudioFX.enabled = nextOn;
+    StudioVoice.enabled = nextOn;
+    if (!nextOn) StudioVoice.stop();
+    dom.soundToggleBtn.textContent = nextOn ? '🔊 소리 켜짐' : '🔇 소리 꺼짐';
+    focusImeSoon();
+  });
+
+  dom.replayVoiceBtn.addEventListener('click', () => {
+    if (!state.currentCard || state.phase === 'CELEBRATING') return;
+    const card = state.currentCard;
+    setSpeechBubble(`${card.introLine}  ('${card.targetCho}' + '${card.targetJung}' = '${card.targetSyllable}')`);
+    StudioVoice.playSequence([{ voiceId: card.voiceId, fallbackText: card.introLine }]);
+    focusImeSoon();
+  });
+
+  buildShuffledDeck();
+  dom.deckProgress.textContent = `카드 1 / ${state.deckQueue.length}`;
+  renderKeyboard();
+})();
+</script>
+</body>
+</html>
